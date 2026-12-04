@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pethousema - Cadastro de Pets</title>
+  <link href="https://jsdelivr.net" rel="stylesheet">
+<script src="https://unpkg.com"></script>
+</head>
+<body class="bg-light">
+  <div class="container py-5">
+    <h1 class="mb-4">🐾 Pethousema — Cadastro de Pets</h1>
+
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <form
+          hx-post="/pets"
+          hx-target="#lista-pets"
+          hx-on::after-request="this.reset()"
+          class="row g-2">
+
+          <div class="col-md-2">
+            <input type="text" name="name" class="form-control" placeholder="Nome do Pet" required>
+          </div>
+          <div class="col-md-2">
+            <select name="species" class="form-select" required>
+              <option value="Cachorro">Cachorro</option>
+              <option value="Gato">Gato</option>
+              <option value="Ave">Ave</option>
+              <option value="Outro">Outro</option>
+            </select>
+          </div>
+          <div class="col-md-1">
+            <input type="number" name="age" class="form-control" placeholder="Idade" min="0" required>
+          </div>
+          <div class="col-md-2">
+            <input type="text" name="breed" class="form-control" placeholder="Raça">
+          </div>
+          <div class="col-md-2">
+            <input type="text" name="owner_name" class="form-control" placeholder="Tutor">
+          </div>
+          <div class="col-md-2">
+            <input type="text" name="owner_contact" class="form-control" placeholder="Contato">
+          </div>
+          <div class="col-md-1 d-grid">
+            <button type="submit" class="btn btn-primary">Salvar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="lista-pets" class="card shadow-sm p-3 bg-white">
+      <%- include('partials/petList', { pets }) %>
+    </div>
+  </div>
+</body>
+</html>

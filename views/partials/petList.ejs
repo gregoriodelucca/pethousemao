@@ -1,0 +1,45 @@
+<% if (typeof crmSincronizado !== 'undefined') { %>
+  <% if (crmSincronizado) { %>
+    <div class="alert alert-success py-2">✅ Pet salvo e enviado ao CRM!</div>
+  <% } else { %>
+    <div class="alert alert-info py-2">💾 Pet salvo no banco local (CRM aguardando configuração de URL).</div>
+  <% } %>
+<% } %>
+
+<table class="table table-striped table-hover align-middle mb-0">
+  <thead class="table-dark">
+    <tr>
+      <th>Pet</th>
+      <th>Espécie</th>
+      <th>Idade</th>
+      <th>Raça</th>
+      <th>Tutor</th>
+      <th>Contato</th>
+      <th>Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% if (pets.length === 0) { %>
+      <tr><td colspan="7" class="text-center text-muted py-4">Nenhum pet cadastrado ainda.</td></tr>
+    <% } %>
+    <% pets.forEach(pet => { %>
+      <tr>
+        <td class="fw-bold"><%= pet.name %></td>
+        <td><span class="badge bg-secondary"><%= pet.species %></span></td>
+        <td><%= pet.age %> ano(s)</td>
+        <td><%= pet.breed || '-' %></td>
+        <td><%= pet.owner_name || '-' %></td>
+        <td><%= pet.owner_contact || '-' %></td>
+        <td>
+          <button
+            class="btn btn-outline-danger btn-sm"
+            hx-delete="/pets/<%= pet.id %>"
+            hx-target="#lista-pets"
+            hx-confirm="Excluir <%= pet.name %>?">
+            Excluir
+          </button>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
